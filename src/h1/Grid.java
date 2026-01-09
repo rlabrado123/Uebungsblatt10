@@ -3,7 +3,6 @@ package h1;
 public class Grid {
 	private Cell[][] gridArray;
 
-    // Getter & Setter
     public Cell[][] getGridArray() {
         return gridArray;
     }
@@ -11,6 +10,7 @@ public class Grid {
     public void setGridArray(Cell[][] gridArray) {
         this.gridArray = gridArray;
     }
+    
     public Grid(Cell[] cells, int gridRows, int gridCols) {
         this.gridArray = new Cell[gridRows][gridCols];
         for (int r = 0; r < gridRows; r++) {
@@ -40,24 +40,23 @@ public class Grid {
         int rows = gridArray.length;
         int cols = gridArray[0].length;
 
-        
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
                 gridArray[r][c].countLivingNeighbors(gridArray);
             }
-        }for (int r = 0; r < rows; r++) {
+        }
+
+        for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
                 gridArray[r][c].setAlive(gridArray[r][c].isAliveNextGen());
             }
         }
-
-     
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
                 gridArray[r][c].countLivingNeighbors(gridArray);
             }
         }
-    } 
+    }
     public void computeGeneration(int n) {
         for (int i = 0; i < n; i++) {
             computeNextGen();
